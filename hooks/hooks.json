@@ -1,0 +1,33 @@
+{
+  "_comment": [
+    "maxcodex enforcement hooks for Codex CLI. Same hook event schema as Claude Code (verified",
+    "against developers.openai.com/codex hooks + working adapters, 2026). install.sh replaces",
+    "__MAXCODEX_DIR__ with the real install path. Can also be inlined under [hooks] in config.toml.",
+    "Exit 2 = block. Gates are deterministic, no LLM."
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"__MAXCODEX_DIR__/scripts/destructive_gate.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"__MAXCODEX_DIR__/scripts/novibes_gate.py\"",
+            "timeout": 8
+          }
+        ]
+      }
+    ]
+  }
+}

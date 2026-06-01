@@ -1,0 +1,21 @@
+# maxcodex — Codex CLI config. Merge into ~/.codex/config.toml (do not blindly overwrite).
+# Enum values verified against the 2026 Codex config model (approval_policy / sandbox_mode /
+# [profiles.*]); confirm against https://developers.openai.com/codex/config-reference for your
+# version. Model is intentionally NOT hardcoded — Codex uses its current default; pin it yourself.
+
+# Base: ask only when something fails or looks risky; write only inside the workspace.
+approval_policy = "on-failure"
+sandbox_mode    = "workspace-write"
+# model = "<your current codex model>"   # uncomment to pin
+
+# Autonomous-work profile:  codex --profile auto
+# Long unattended runs. Autonomy is safe here because the maxcodex hooks (deterministic,
+# no-LLM) are the guardrail — destructive-command block + closeout-honesty gate — not human prompts.
+[profiles.auto]
+approval_policy = "never"
+sandbox_mode    = "workspace-write"
+
+# CI profile:  codex --profile ci  — strict, no host writes.
+[profiles.ci]
+approval_policy = "never"
+sandbox_mode    = "read-only"
